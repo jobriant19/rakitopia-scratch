@@ -36,7 +36,7 @@
 </div>
 @endsection
 @push('js')
-<script>window.DATA = {{ \Illuminate\Support\Js::from(['assets' => $assets, 'games' => $games]) }};</script>
+<script>window.DATA = { assets: [], games: [] };</script>
 <script src="/vendor/three.min.js"></script>
 <script src="/js/audio.js"></script>
 <script src="/js/game3d.js"></script>

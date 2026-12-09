@@ -24,7 +24,7 @@ const $ = s => document.querySelector(s), tok = $('meta[name=csrf-token]').conte
 const mk = (tag, cls = '', txt = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = txt; return e; };
 const api = (u, o) => fetch(u, { headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': tok }, ...o }).then(r => r.json());
 const toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => e.classList.remove('on'), 1800); };
-const upBtns = () => { $('#play').style.display = gid ? '' : 'none'; if (gid) $('#play').href = '/play/' + gid; $('#run').style.display = playing ? 'none' : ''; $('#stop').style.display = playing ? '' : 'none'; };
+const upBtns = () => { let saved = false; try { saved = !!localStorage.getItem('rakitopia.game'); } catch { } $('#play').style.display = saved ? '' : 'none'; $('#play').href = '/play'; $('#run').style.display = playing ? 'none' : ''; $('#stop').style.display = playing ? '' : 'none'; };
 const sync = () => { clearTimeout(sy); sy = setTimeout(() => view && view.set(cfg), 350); };
 
 // ----- peringatan pop-up di tengah layar -----
@@ -150,7 +150,7 @@ const setCfg = c => { cfg = c; draw(); view.set(cfg); };
 $('#def').onclick = () => setCfg(demo());
 $('#new').onclick = () => setCfg(empty());
 $('#save').onclick = () => {
-  try { localStorage.setItem(KEY, JSON.stringify({ title: $('#title').value.trim(), config: cfg })); toast(t('s.saved')); }
+  try { localStorage.setItem(KEY, JSON.stringify({ title: $('#title').value.trim(), config: cfg })); toast(t('s.saved')); upBtns(); }
   catch { toast(t('s.err')); }
 };
 window.onLang = () => { pal(); draw(); view && view.refresh(); };
